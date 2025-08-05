@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BantuPropertiku</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #333;
+      color: #fff;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+    }
+    header img {
+      height: 40px;
+      margin-right: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.5rem;
+    }
+    .container {
+      max-width: 600px;
+      margin: 2rem auto;
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    label {
+      display: block;
+      margin: 1rem 0 0.5rem;
+    }
+    input {
+      width: 100%;
+      padding: 0.5rem;
+      font-size: 1rem;
+    }
+    button {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      width: 100%;
+      background-color: #ff5a3c;
+      color: white;
+      border: none;
+      font-size: 1rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 1.5rem;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: #777;
+      padding: 1rem;
+    }
+  </style>
+</head><body>
+  <header>
+    <img src="logo.png" alt="Logo">
+    <h1>BantuPropertiku</h1>
+  </header>
+  <div class="container">
+    <h2>Simulasi KPR</h2>
+    <label for="harga">Harga Rumah:</label>
+    <input type="number" id="harga" placeholder="Contoh: 500000000"><label for="dp">Uang Muka (DP):</label>
+<input type="number" id="dp" placeholder="Contoh: 100000000">
+
+<label for="tenor">Tenor (Tahun):</label>
+<input type="number" id="tenor" placeholder="Contoh: 15">
+
+<label for="bunga">Bunga Tahunan (%):</label>
+<input type="number" id="bunga" placeholder="Contoh: 7.5">
+
+<button onclick="hitungKPR()">Hitung Cicilan</button>
+<div class="result" id="hasil"></div>
+
+  </div>  <footer>
+    &copy; 2025 BantuPropertiku - Solusi Pintar untuk Properti Anda
+  </footer>  <script>
+    function hitungKPR() {
+      const harga = parseFloat(document.getElementById("harga").value);
+      const dp = parseFloat(document.getElementById("dp").value);
+      const tenor = parseInt(document.getElementById("tenor").value);
+      const bunga = parseFloat(document.getElementById("bunga").value);
+
+      if (harga <= 0 || isNaN(harga)) {
+        alert("Masukkan harga rumah yang valid.");
+        return;
+      }
+      if (dp < 0 || dp > harga || isNaN(dp)) {
+        alert("DP harus antara 0 dan harga rumah.");
+        return;
+      }
+      if (tenor <= 0 || isNaN(tenor)) {
+        alert("Tenor harus lebih dari 0 tahun.");
+        return;
+      }
+      if (bunga < 0 || isNaN(bunga)) {
+        alert("Bunga tidak boleh negatif.");
+        return;
+      }
+
+      const pinjaman = harga - dp;
+      const bungaBulanan = bunga / 12 / 100;
+      const jumlahCicilan = tenor * 12;
+      const cicilanBulanan = pinjaman * bungaBulanan / (1 - Math.pow(1 + bungaBulanan, -jumlahCicilan));
+
+      document.getElementById("hasil").innerText = `Estimasi cicilan per bulan: Rp ${cicilanBulanan.toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
+    }
+  </script></body></html>#2e5cdf
